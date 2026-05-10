@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>وش في ثلاجتي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#generator">تخطّي إلى المُولّد</a>
+
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a href="#top" class="site-logo">
+          <img
+            class="site-logo__img"
+            src="images/logo.png"
+            width="1024"
+            height="682"
+            alt=""
+            decoding="async"
+            loading="eager"
+          />
+          <span class="site-logo__text">
+            <span class="site-logo__title">وش في ثلاجتي</span>
+            <span class="site-logo__tag">من <span class="accent-word">ثلاجتك</span> إلى فكرة وجبة.</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="روابط الصفحة">
+          <a href="#top">الرئيسية</a>
+          <a href="#how">كيف يعمل</a>
+          <a href="#why">لماذا</a>
+          <a href="#faq">الأسئلة</a>
+        </nav>
+        <a href="#generator" class="btn btn--sm btn--primary site-header__cta">اعرض الوصفات</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero shell">
+        <div class="hero__plates" aria-hidden="true">
+          <span class="hero__plate-wrap hero__plate-wrap--1">
+            <img class="hero__dish hero__dish--photo" src="images/hero/plate-02.png" width="512" height="512" alt="" decoding="async" />
+          </span>
+          <span class="hero__plate-wrap hero__plate-wrap--2">
+            <img class="hero__dish hero__dish--photo" src="images/hero/plate-01.png" width="512" height="512" alt="" decoding="async" />
+          </span>
+          <span class="hero__plate-wrap hero__plate-wrap--3">
+            <img class="hero__dish hero__dish--photo" src="images/hero/plate-03.png" width="512" height="512" alt="" decoding="async" />
+          </span>
+          <span class="hero__plate-wrap hero__plate-wrap--4">
+            <img class="hero__dish hero__dish--photo" src="images/hero/plate-04.png" width="512" height="512" alt="" decoding="async" />
+          </span>
+          <span class="hero__plate-wrap hero__plate-wrap--5">
+            <img class="hero__dish hero__dish--photo" src="images/hero/plate-05.png" width="512" height="512" alt="" decoding="async" />
+          </span>
+          <span class="hero__plate-wrap hero__plate-wrap--6">
+            <img class="hero__dish hero__dish--photo" src="images/hero/plate-06.png" width="512" height="512" alt="" decoding="async" />
+          </span>
+        </div>
+        <div class="hero__copy">
+          <h1 class="hero__title">وش في <span class="accent-word">ثلاجتك</span> اليوم؟</h1>
+          <p class="hero__lead">
+            حوّل المكونات المتوفرة إلى أفكار طبخ واضحة. نطابق قائمتك مع وصفات محلية في المتصفح — سريع وبسيط.
+          </p>
+          <ul class="hero__checks" aria-label="مزايا سريعة">
+            <li class="hero-check">
+              <span class="hero-check__mark" aria-hidden="true">✓</span>
+              <span class="hero-check__text">مجاني بالكامل</span>
+            </li>
+            <li class="hero-check">
+              <span class="hero-check__mark" aria-hidden="true">✓</span>
+              <span class="hero-check__text">نتائج فورية</span>
+            </li>
+            <li class="hero-check">
+              <span class="hero-check__mark" aria-hidden="true">✓</span>
+              <span class="hero-check__text">أقل هدراً للطعام</span>
+            </li>
+          </ul>
+          <p class="eyebrow">مولّد وصفات من مطبخك</p>
+        </div>
+      </section>
+
+      <section id="generator" class="section shell reveal">
+        <div class="section__head">
+          <h2 class="section__title">مكوناتك</h2>
+          <p class="section__subtitle">أضف ما يتوفر في الثلاجة أو المخزن — ثم ولّد الأفكار.</p>
+        </div>
+
+        <div class="generator-layout">
+          <div class="glass-panel generator-panel">
+            <label class="field-label" for="ingredient-input">أدخل المكونات</label>
+            <p class="field-hint">اضغط Enter أو ضع فاصلة لإضافة كلمة.</p>
+            <div class="chip-field" id="chip-field">
+              <div class="chips" id="chips" role="list" aria-label="المكونات المضافة"></div>
+              <input
+                type="text"
+                id="ingredient-input"
+                class="chip-field__input"
+                placeholder="مثال: صدر دجاج، أرز، بروكلي…"
+                autocomplete="off"
+                enterkeyhint="done"
+              />
+            </div>
+            <div class="generator-actions">
+              <button type="button" id="find-btn" class="btn btn--primary btn--lg">اعرض الوصفات</button>
+              <button type="button" id="clear-btn" class="btn btn--ghost btn--lg">مسح الكل</button>
+            </div>
+          </div>
+
+          <div class="glass-panel results-panel" id="results-section" aria-live="polite">
+            <div class="results-head">
+              <div>
+                <h3 class="results-panel__title">النتائج</h3>
+                <p class="results-count" id="results-count"></p>
+              </div>
+            </div>
+            <div id="results-grid" class="results-grid"></div>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-state__icon" aria-hidden="true">🥗</div>
+              <p class="empty-state__title" id="empty-title">جاهز للبحث</p>
+              <p class="empty-state__text" id="empty-text">
+                أضف المكونات ثم اضغط «اعرض الوصفات» لعرض كل الوصفات المناسبة لقائمتك.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="section shell">
+        <div class="section__head section__head--center">
+          <h2 class="section__title">كيف يعمل</h2>
+          <p class="section__subtitle">من المكونات إلى فكرة وجبة في <span class="accent-word">ثلاث خطوات</span>.</p>
+        </div>
+        <ol class="steps-row">
+          <li class="step-card">
+            <span class="step-card__num">١</span>
+            <h3 class="step-card__title">أضف المكونات</h3>
+            <p class="step-card__text">دوّن ما لديك في الثلاجة أو المخزن.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">٢</span>
+            <h3 class="step-card__title">المطابقة الذكية</h3>
+            <p class="step-card__text">نحسب نسبة التطابق مع قاعدة وصفات محلية ونرشح الأنسب أولاً.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">٣</span>
+            <h3 class="step-card__title">اطبخ واستمتع</h3>
+            <p class="step-card__text">تابع الخطوات داخل كل بطاقة وحدّد ما الناقص قبل الطبخ.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="why" class="section shell reveal">
+        <div class="section__head section__head--center">
+          <h2 class="section__title">ليش الموقع يفيدك؟</h2>
+          <p class="section__subtitle">أكثر من قائمة وصفات — مساعد مطبخ بسيط أمامك.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">🕐</span>
+            <h3 class="feature-card__title">توفير وقت</h3>
+            <p class="feature-card__text">بدون تمرير لا نهائي — نتائج مرتبة حسب ما يطابق مخزونك.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">💰</span>
+            <h3 class="feature-card__title">توفير ميزانية</h3>
+            <p class="feature-card__text">اصنع وجبتك على المكونات المتوفرة لديك بدلاً من شراء مكونات جديدة.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">♻️</span>
+            <h3 class="feature-card__title">أقل هدراً</h3>
+            <p class="feature-card__text">حوّل بقايا الطعام إلى أفكار وجبات لذيذة وسريعة قبل انتهاء الصلاحية.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__icon" aria-hidden="true">✨</span>
+            <h3 class="feature-card__title">إلهام يومي</h3>
+            <p class="feature-card__text">اكتشف توافقات بسيطة بين مكونات لم تجرّبها معاً.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="section shell reveal">
+        <div class="section__head section__head--center">
+          <h2 class="section__title">أسئلة شائعة</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>كيف أحصل على وصفات تناسب المكونات الموجودة عندي؟</summary>
+            <p>
+              أدخل ما يتوفر لديك في حقل المكونات؛ اضغط Enter أو ضع فاصلة بين كل مكون، ثم اضغط «اعرض الوصفات». تُعرض الأفكار حسب قربها من
+              قائمتك، مع بيان ما يطابق مخزونك وما قد تحتاج إضافته في كل وصفة.
+            </p>
+          </details>
+          <details class="faq__item">
+            <summary>لماذا قد لا تظهر وصفات، أو تكون النتائج قليلة؟</summary>
+            <p>
+              الموقع يطابق مدخلاتك مع قائمة وصفات محفوظة محلياً. إذا كان اسم المكون مختلفاً عن الصياغة في القائمة، أو كانت قائمتك قصيرة جداً، قد
+              يقل التطابق. جرّب صياغات أخرى للمكون نفسه أو أضف عناصر أكثر؛ قد يُعرض تطابق جزئي عندما لا يوجد تطابق كامل قوي.
+            </p>
+          </details>
+          <details class="faq__item">
+            <summary>هل تُحفظ مكوناتي أو تُرسل إلى خادم أو إلى ذكاء اصطناعي؟</summary>
+            <p>
+              لا ضمن هذا المشروع كما هو معروض: المعالجة تتم في المتصفح من ملفاتك المحلية، ولا يُرسل ما تكتبه إلى خادم، ولا تُستدعى نماذج ذكاء اصطناعي
+              لاقتراح الوصفات؛ الاقتراحات مبنية على مطابقة النص مع قاعدة وصفات في الملفات.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer reveal">
+      <div class="shell site-footer__inner">
+        <div class="site-footer__brand">
+          <img
+            class="site-logo__img site-logo__img--footer"
+            src="images/logo.png"
+            width="1024"
+            height="682"
+            alt=""
+            decoding="async"
+            loading="lazy"
+          />
+          <div class="site-footer__brand-text">
+            <p class="site-footer__name">وش في ثلاجتي</p>
+            <p class="site-footer__tag">من <span class="accent-word">ثلاجتك</span> إلى فكرة وجبة.</p>
+          </div>
+        </div>
+        <p class="site-footer__rights">© وش في ثلاجتي — جميع الحقوق محفوظة.</p>
+      </div>
+    </footer>
+
+    <template id="card-template">
+      <article class="card">
+        <div class="card__meta">
+          <span class="badge badge--time"></span>
+          <span class="badge badge--match"></span>
+        </div>
+        <h3 class="card__title"></h3>
+        <p class="card__desc"></p>
+        <div class="card__block">
+          <span class="card__label">عندك من القائمة</span>
+          <ul class="chip-list chip-list--have"></ul>
+        </div>
+        <div class="card__block card__block--missing hidden">
+          <span class="card__label">ناقص للوصفة</span>
+          <ul class="chip-list chip-list--miss"></ul>
+        </div>
+        <details class="steps">
+          <summary>خطوات التحضير</summary>
+          <ol class="steps__list"></ol>
+        </details>
+      </article>
+    </template>
+
+    <script src="js/recipes.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
